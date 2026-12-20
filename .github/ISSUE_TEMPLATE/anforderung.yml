@@ -1,0 +1,67 @@
+name: Neue Anforderung (Fachbereich)
+description: Eine fachliche Anforderung erfassen – als User Story mit Regeln und Beispielen.
+title: "[Anforderung] "
+labels: [anforderung, entwurf]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte konkret bleiben: Zu jeder Regel gehört ein Beispiel mit echten Werten und ein Gegenbeispiel.
+        Formulierungen aus dem Glossar (`docs/glossar.md`) bevorzugen.
+  - type: dropdown
+    id: art
+    attributes:
+      label: Art der Anforderung
+      options:
+        - funktional
+        - Qualitätsanforderung
+        - Randbedingung
+    validations:
+      required: true
+  - type: input
+    id: rolle
+    attributes:
+      label: "Als … (Rolle)"
+      placeholder: "Interessent für eine Kfz-Versicherung"
+    validations:
+      required: true
+  - type: input
+    id: ziel
+    attributes:
+      label: "möchte ich … (Ziel)"
+      placeholder: "meinen Jahresbeitrag berechnen"
+    validations:
+      required: true
+  - type: input
+    id: nutzen
+    attributes:
+      label: "damit … (Nutzen)"
+      placeholder: "ich Angebote vergleichen kann"
+  - type: textarea
+    id: regeln
+    attributes:
+      label: Regeln und Beispiele
+      description: Pro Regel ein Beispiel mit konkreten Werten und ein Gegenbeispiel.
+      placeholder: |
+        Regel: Fahrer unter 25 Jahren zahlen 30 % Zuschlag.
+        Beispiel: 24 Jahre, Grundbeitrag 400,00 € → 520,00 €.
+        Gegenbeispiel: 25 Jahre → 400,00 €.
+    validations:
+      required: true
+  - type: dropdown
+    id: prioritaet
+    attributes:
+      label: Priorität
+      options:
+        - muss
+        - soll
+        - kann
+        - nicht jetzt
+    validations:
+      required: true
+  - type: checkboxes
+    id: ki
+    attributes:
+      label: KI-Unterstützung
+      options:
+        - label: "KI-Vorschlag für Klärung, Testfälle und Umsetzung gewünscht (wird immer von Menschen geprüft)"

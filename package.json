@@ -1,0 +1,11 @@
+{
+  "name": "abnahme-zuerst",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Akzeptanzkriterien des Fachbereichs zuerst: deutsches Gherkin, Playwright, lebende Dokumentation und KI mit Freigabe.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.18"
+  },
+  "scripts": {}
+}

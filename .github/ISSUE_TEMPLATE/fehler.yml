@@ -1,0 +1,68 @@
+name: Fehler melden
+description: Fehlerbericht mit den Feldern nach ISTQB CTFL 4.0, Abschnitt 5.5.
+title: "[Fehler] "
+labels: [fehler]
+body:
+  - type: input
+    id: bezug
+    attributes:
+      label: Bezug (Anforderung, Kriterium, Szenario)
+      placeholder: "REQ-KFZ-001, AK-KFZ-001-03, Szenario „Ungültiges Alter“"
+    validations:
+      required: true
+  - type: input
+    id: kontext
+    attributes:
+      label: Kontext (Testobjekt, Version, Umgebung, Teststufe)
+      placeholder: "Antragsstrecke, Commit abc1234, Chromium in der Pipeline, Abnahmetest"
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. Antrag öffnen
+        2. Alter 17 eingeben
+        3. Beitrag berechnen
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Erwartetes Ergebnis
+    validations:
+      required: true
+  - type: textarea
+    id: tatsaechlich
+    attributes:
+      label: Tatsächliches Ergebnis
+    validations:
+      required: true
+  - type: dropdown
+    id: schweregrad
+    attributes:
+      label: Schweregrad
+      options:
+        - kritisch
+        - hoch
+        - mittel
+        - gering
+    validations:
+      required: true
+  - type: dropdown
+    id: prioritaet
+    attributes:
+      label: Priorität für die Behebung
+      options:
+        - sofort
+        - hoch
+        - normal
+        - niedrig
+    validations:
+      required: true
+  - type: textarea
+    id: belege
+    attributes:
+      label: Belege
+      description: Link zum Playwright-Trace, Screenshot oder Log.
