@@ -74,7 +74,7 @@ export function Antragsformular() {
 
   return (
     <form className="karte" noValidate onSubmit={abschicken}>
-      <p>Bitte füllen Sie alle Felder aus.</p>
+      <p>Bitte füllen Sie alle Felder aus. Nur die Garage ist freiwillig.</p>
 
       {FELDER.map(({ name, label, hilfe }) => (
         <div className="feld" key={name}>
@@ -99,6 +99,23 @@ export function Antragsformular() {
           )}
         </div>
       ))}
+
+      <div className="feld">
+        <div className="kaestchen">
+          <input
+            id="garage"
+            name="garage"
+            type="checkbox"
+            value="ja"
+            aria-describedby="garage-hilfe"
+            onChange={verwirfErgebnis}
+          />
+          <label htmlFor="garage">Garage</label>
+        </div>
+        <p id="garage-hilfe" className="hilfe">
+          Einzelgarage oder Tiefgarage, kein Carport
+        </p>
+      </div>
 
       <div role="status">
         {hinweis && <p className="hinweis">{hinweis}</p>}

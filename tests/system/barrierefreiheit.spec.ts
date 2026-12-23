@@ -42,6 +42,11 @@ test('AK-KFZ-Q01-02: Antrag nur mit der Tastatur', async ({ page, browserName })
   await expect(antrag.jahresbeitrag).toHaveText('400,00 €');
 
   await page.keyboard.press(weiter);
+  await page.keyboard.press('Space');
+  await page.keyboard.press(weiter);
+  await page.keyboard.press('Enter');
+  await expect(antrag.jahresbeitrag).toHaveText('380,00 €');
+
   await page.keyboard.press(weiter);
   await page.keyboard.press('Enter');
   await expect(antrag.antragsnummer).toBeVisible();

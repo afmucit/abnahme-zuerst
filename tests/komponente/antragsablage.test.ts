@@ -10,6 +10,7 @@ const antrag = {
   alter: 40,
   sfKlasse: 0,
   fahrleistung: 10_000,
+  garage: false,
   typklasse: 15,
   jahresbeitragCent: 40_000,
 };

@@ -17,6 +17,8 @@ const angabenSchema = z.object({
     /^(\d+|\d{1,3}(\.\d{3})+)$/,
     'Bitte ganze Kilometer angeben, zum Beispiel 10.000',
   ).transform((text) => Number(text.replaceAll('.', ''))),
+  // Ein Kästchen ohne Häkchen fehlt in den Formulardaten.
+  garage: z.literal('ja', 'Bitte „ja“ angeben oder weglassen').optional().transform(Boolean),
 });
 
 export type Angaben = z.infer<typeof angabenSchema>;

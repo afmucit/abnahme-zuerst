@@ -80,6 +80,19 @@ input {
   font: inherit;
 }
 
+.kaestchen {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.kaestchen input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+
 input[aria-invalid='true'] {
   border-color: var(--hinweis);
   box-shadow: inset 4px 0 var(--hinweis);

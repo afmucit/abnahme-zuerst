@@ -3,7 +3,7 @@ import { formatiereEuro } from '../../src/domain/euro';
 import { berechneJahresbeitrag } from '../../src/domain/tarif';
 
 // Ergibt ohne Zuschlag und Rabatt 400,00 €. Jeder Test ändert nur das Merkmal, um das es geht.
-const standard = { typklasse: 15, sfKlasse: 0, alter: 40, fahrleistung: 10_000 };
+const standard = { typklasse: 15, sfKlasse: 0, alter: 40, fahrleistung: 10_000, garage: false };
 
 const euro = (merkmale: Partial<typeof standard>) =>
   berechneJahresbeitrag({ ...standard, ...merkmale }) / 100;
@@ -61,6 +61,29 @@ describe('AK-KFZ-001-06: Alles wird multipliziert', () => {
   test('höchster Beitrag im Tarif', () => {
     expect(euro({ typklasse: 25, alter: 18, fahrleistung: 30_000 })).toBe(715);
   });
+});
+
+test('AK-KFZ-004-01: Mit Garage sind es 5 % weniger', () => {
+  expect(euro({ garage: true })).toBe(380);
+});
+
+test.each([
+  [24, 494],
+  [70, 437],
+])('AK-KFZ-004-02: %i Jahre mit Garage ergibt %i €', (alter, beitrag) => {
+  expect(euro({ alter, garage: true })).toBe(beitrag);
+});
+
+// Mit Fließkommazahlen käme in beiden Fällen ein Cent zu wenig heraus.
+test.each([
+  ['294,975', 294.98, { typklasse: 10, alter: 70, fahrleistung: 5_000, garage: true }],
+  [
+    '216,315',
+    216.32,
+    { typklasse: 10, sfKlasse: 6, alter: 70, fahrleistung: 20_000, garage: true },
+  ],
+])('AK-KFZ-R01-02: %s wird auf %d gerundet', (_, beitrag, merkmale) => {
+  expect(euro(merkmale)).toBe(beitrag);
 });
 
 test.each([

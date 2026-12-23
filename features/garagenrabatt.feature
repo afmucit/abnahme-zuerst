@@ -13,7 +13,7 @@ Funktionalität: Garagenrabatt
 
   Regel: Wer eine Garage hat, zahlt 5 % weniger
 
-    @AK-KFZ-004-01 @AK-KFZ-004-02 @fail
+    @AK-KFZ-004-01 @AK-KFZ-004-02
     Szenariogrundriss: Garagenrabatt mit und ohne Alterszuschlag
       Angenommen ich bin <alter> Jahre alt
       Und ich habe <garage> Garage
@@ -32,7 +32,7 @@ Funktionalität: Garagenrabatt
       Wenn ich meinen Beitrag berechne
       Dann beträgt mein Jahresbeitrag 400,00 €
 
-    @AK-KFZ-004-04 @fail
+    @AK-KFZ-004-04
     Szenario: Ein Carport zählt nicht
       Angenommen ich habe keine Garage
       Wenn ich meinen Beitrag berechne
@@ -40,7 +40,7 @@ Funktionalität: Garagenrabatt
 
   Regel: Bruchteile von Cent werden kaufmännisch gerundet
 
-    @AK-KFZ-R01-02 @fail
+    @AK-KFZ-R01-02
     Szenario: Aus 294,975 € werden 294,98 €
       Angenommen mein Fahrzeug hat die Typklasse 10
       Und ich bin 70 Jahre alt

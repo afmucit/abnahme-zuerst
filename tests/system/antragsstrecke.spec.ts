@@ -27,6 +27,13 @@ test('AK-KFZ-002-01: Ein Doppelklick sendet nur einen Antrag', async ({ page }) 
   expect(gesendet).toBe(1);
 });
 
+test('AK-KFZ-001-07: Auch ein Häkchen bei Garage verwirft den alten Beitrag', async () => {
+  await antrag.berechneBeitrag();
+  await expect(antrag.jahresbeitrag).toBeVisible();
+  await antrag.gibGarageAn(true);
+  await expect(antrag.jahresbeitrag).toBeHidden();
+});
+
 test('AK-KFZ-002-02: Mehrere Lücken auf einmal, der Fokus steht auf der ersten', async () => {
   await antrag.gibEin({ Alter: '', Fahrleistung: '' });
   await antrag.sendeAb();

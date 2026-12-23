@@ -17,7 +17,28 @@ const hinweise = (aenderung: Record<string, string>) => {
 test('AK-KFZ-002-01: Vollständige Angaben werden in Zahlen umgewandelt', () => {
   expect(pruefeAngaben(vollstaendig)).toEqual({
     ok: true,
-    angaben: { hsn: '9999', tsn: 'T15', alter: 40, sfKlasse: 0, fahrleistung: 10_000 },
+    angaben: {
+      hsn: '9999',
+      tsn: 'T15',
+      alter: 40,
+      sfKlasse: 0,
+      fahrleistung: 10_000,
+      garage: false,
+    },
+  });
+});
+
+describe('AK-KFZ-004-03: Garage ist freiwillig', () => {
+  test('angekreuzt', () => {
+    expect(pruefeAngaben({ ...vollstaendig, garage: 'ja' })).toMatchObject({
+      angaben: { garage: true },
+    });
+  });
+
+  test('ein unbekannter Wert wird nicht stillschweigend übergangen', () => {
+    expect(hinweise({ garage: 'Carport' })).toEqual({
+      garage: 'Bitte „ja“ angeben oder weglassen',
+    });
   });
 });
 

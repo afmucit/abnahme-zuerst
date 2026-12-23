@@ -1,24 +1,26 @@
-// Tarif der Musterversicherung (fiktiv), Regeln in anforderungen/REQ-KFZ-001.md
+// Tarif der Musterversicherung (fiktiv), Regeln in anforderungen/REQ-KFZ-001.md und REQ-KFZ-004.md
 
 export interface Tarifmerkmale {
   typklasse: number;
   sfKlasse: number;
   alter: number;
   fahrleistung: number;
+  garage: boolean;
 }
 
-/** Jahresbeitrag in Cent. Rechnet mit ganzen Prozenten, weil Fließkommazahlen Cent verlieren können. */
+/** Jahresbeitrag in Cent. Rechnet mit ganzen Prozenten, weil Fließkommazahlen beim Runden einen Cent verlieren können. */
 export function berechneJahresbeitrag(merkmale: Tarifmerkmale): number {
   const prozentsaetze = [
     sfAnteil(merkmale.sfKlasse),
     alterssatz(merkmale.alter),
     fahrleistungssatz(merkmale.fahrleistung),
+    merkmale.garage ? 95 : 100,
   ];
   const produkt = prozentsaetze.reduce(
     (zwischenstand, prozent) => zwischenstand * prozent,
     grundbeitrag(merkmale.typklasse),
   );
-  return produkt / 100 ** prozentsaetze.length;
+  return Math.round(produkt / 100 ** prozentsaetze.length);
 }
 
 function grundbeitrag(typklasse: number) {
