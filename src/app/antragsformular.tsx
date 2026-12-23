@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 
 const FELDER = [
@@ -35,6 +35,7 @@ async function sende(adresse: string, formular: HTMLFormElement): Promise<Rueckm
 export function Antragsformular() {
   const [rueckmeldung, setRueckmeldung] = useState<Rueckmeldung>({});
   const [laeuft, setLaeuft] = useState(false);
+  const geaendert = useRef(false);
   const { hinweise = {}, hinweis, typklasse, jahresbeitrag, antragsnummer } = rueckmeldung;
 
   async function abschicken(ereignis: FormEvent<HTMLFormElement>) {
@@ -44,7 +45,11 @@ export function Antragsformular() {
     const knopf = (ereignis.nativeEvent as SubmitEvent).submitter as HTMLButtonElement;
 
     setLaeuft(true);
+    geaendert.current = false;
     const antwort = await sende(knopf.value, formular);
+    // Wer während der Berechnung etwas ändert, darf keinen Beitrag zu den alten Angaben sehen.
+    if (geaendert.current && knopf.value === '/api/beitrag') return setLaeuft(false);
+
     flushSync(() => {
       setRueckmeldung(antwort);
       setLaeuft(false);
@@ -54,6 +59,7 @@ export function Antragsformular() {
 
   /** Ein alter Beitrag passt nicht mehr zu den neuen Angaben, deshalb verschwindet er. */
   function verwirfErgebnis({ target }: ChangeEvent<HTMLInputElement>) {
+    geaendert.current = true;
     setRueckmeldung({ hinweise: { ...hinweise, [target.name]: undefined } });
   }
 
