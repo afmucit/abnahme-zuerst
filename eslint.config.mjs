@@ -8,7 +8,14 @@ const kenntNicht = (schicht, ...verboten) => ({
 });
 
 export default defineConfig([
-  globalIgnores(['.next/**', '.features-gen/**', 'berichte/**', 'site/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/',
+    '.features-gen/',
+    'berichte/',
+    'site/',
+    'test-results/',
+    'next-env.d.ts',
+  ]),
   ...nextVitals,
   ...nextTypescript,
 
