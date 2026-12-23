@@ -82,7 +82,7 @@ test.each([
     216.32,
     { typklasse: 10, sfKlasse: 6, alter: 70, fahrleistung: 20_000, garage: true },
   ],
-])('AK-KFZ-R01-02: %s wird auf %d gerundet', (_, beitrag, merkmale) => {
+])('AK-KFZ-R01-02: %s € wird kaufmännisch gerundet', (_, beitrag, merkmale) => {
   expect(euro(merkmale)).toBe(beitrag);
 });
 
