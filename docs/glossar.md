@@ -14,4 +14,6 @@ Jeder Begriff wird in Anforderungen und Szenarien genau so geschrieben. Neue Beg
 | Fahrleistung | Gefahrene Kilometer pro Jahr | Laufleistung |
 | Zuschlag | Prozentuale Erhöhung des Beitrags, z. B. wegen des Alters | Aufpreis |
 | Rabatt | Prozentuale Senkung des Beitrags, z. B. wegen geringer Fahrleistung | Nachlass |
+| Garage | Einzelgarage oder Tiefgarage, kein Carport | Stellplatz |
+| Garagenrabatt | Rabatt von 5 % für Fahrzeuge mit Garage | Garagennachlass |
 | Typklassen-Dienst | Externes System, das zu HSN/TSN die Typklasse liefert (im Projekt ein Stub) | Schnittstelle |

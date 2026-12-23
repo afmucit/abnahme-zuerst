@@ -176,6 +176,7 @@ export function schritteseite(ausgabe: string) {
     betrag: '520,00',
     word: 'Alter',
     zitat: '„Bitte ausfüllen“',
+    garage: 'keine',
   };
   const schritte = [...ausgabe.matchAll(/^\* (Given|When|Then) (.+)$/gm)].map(([, art, satz]) => [
     wort[art],

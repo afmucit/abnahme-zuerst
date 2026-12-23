@@ -24,6 +24,10 @@ export class Antragsstrecke {
     }
   }
 
+  async gibGarageAn(vorhanden: boolean) {
+    await this.feld('Garage').setChecked(vorhanden);
+  }
+
   async berechneBeitrag() {
     await this.page.getByRole('button', { name: 'Beitrag berechnen' }).click();
   }

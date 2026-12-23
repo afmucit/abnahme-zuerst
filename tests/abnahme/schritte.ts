@@ -18,6 +18,12 @@ defineParameterType({ name: 'zahl', regexp: /\d{1,3}(?:\.\d{3})*/, transformer: 
 defineParameterType({ name: 'betrag', regexp: /\d{1,3}(?:\.\d{3})*,\d{2}/, transformer: alsText });
 defineParameterType({ name: 'zitat', regexp: /„([^“]+)“/, transformer: alsText });
 
+defineParameterType({
+  name: 'garage',
+  regexp: /eine|keine/,
+  transformer: (treffer: string) => treffer === 'eine',
+});
+
 Angenommen('mein Fahrzeug hat die Typklasse {int}', async ({ antrag }, typklasse: number) => {
   await antrag.gibEin(fahrzeugMitTypklasse(typklasse));
 });
@@ -32,6 +38,10 @@ Angenommen('ich habe die Schadenfreiheitsklasse {zahl}', async ({ antrag }, sfKl
 
 Angenommen('ich fahre {zahl} km im Jahr', async ({ antrag }, fahrleistung: string) => {
   await antrag.gibEin({ Fahrleistung: fahrleistung });
+});
+
+Angenommen('ich habe {garage} Garage', async ({ antrag }, garage: boolean) => {
+  await antrag.gibGarageAn(garage);
 });
 
 Angenommen('ich habe alle Pflichtangaben gemacht', async ({ antrag }) => {
