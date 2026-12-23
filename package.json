@@ -12,7 +12,8 @@
     "build": "next build",
     "start": "next start --port 3210",
     "pruefen": "prettier --check . && eslint . && next typegen && tsc --noEmit",
-    "test:e2e": "bddgen && playwright test"
+    "test:e2e": "bddgen && playwright test",
+    "test:komponente": "vitest run"
   },
   "dependencies": {
     "next": "16.5.3",
