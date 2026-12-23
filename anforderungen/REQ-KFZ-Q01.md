@@ -3,7 +3,7 @@ id: REQ-KFZ-Q01
 titel: Antragsstrecke ist barrierearm
 art: qualitaet
 prioritaet: muss
-status: freigegeben
+status: in-test
 version: 1.0
 quelle: Fachbereich Kfz (simuliert)
 issue: 4

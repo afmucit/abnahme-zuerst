@@ -3,7 +3,7 @@ id: REQ-KFZ-R01
 titel: Beträge und Zahlen im deutschen Format
 art: randbedingung
 prioritaet: muss
-status: freigegeben
+status: in-test
 version: 1.1
 quelle: Fachbereich Kfz (simuliert)
 issue: 5

@@ -22,6 +22,9 @@ export default defineConfig({
       }),
       use: devices['Desktop Chrome'],
     },
+    { name: 'system', testDir: 'tests/system', use: devices['Desktop Chrome'] },
+    { name: 'system-firefox', testDir: 'tests/system', use: devices['Desktop Firefox'] },
+    { name: 'system-webkit', testDir: 'tests/system', use: devices['Desktop Safari'] },
     {
       name: 'systemintegration',
       testDir: 'tests/systemintegration',
