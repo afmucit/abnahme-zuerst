@@ -85,7 +85,7 @@ npm run test:e2e
 npm run doku
 ```
 
-Die Dokumentation liegt danach in `site/`. Für den Antrag selbst `npm run build`, dann `npm run stub` und `npm start` in zwei Terminals. Er läuft auf http://localhost:3210, ein Testfahrzeug ist HSN 9999 mit TSN T15.
+Die Dokumentation liegt danach in `site/`. Für den Antrag selbst `npm run build`, dann `npm run stub` und `npm start` in zwei Terminals. Er läuft auf `http://localhost:3210`, ein Testfahrzeug ist HSN 9999 mit TSN T15.
 
 ## Grenzen
 

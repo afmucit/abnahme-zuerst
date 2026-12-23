@@ -7,6 +7,9 @@ export const REPO = 'https://github.com/afmucit/abnahme-zuerst';
 type Matrix = ReturnType<typeof baueMatrix<Anforderungsdatei, GelesenerTest>>;
 
 const markdown = new MarkdownIt({ html: true });
+// Breite Tabellen rollen am Handy für sich, nicht die ganze Seite.
+markdown.renderer.rules.table_open = () => '<div class="tabelle"><table>';
+markdown.renderer.rules.table_close = () => '</table></div>';
 const { escapeHtml } = markdown.utils;
 
 const ART = {

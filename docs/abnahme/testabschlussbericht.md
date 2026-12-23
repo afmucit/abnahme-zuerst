@@ -36,7 +36,7 @@ Die Mutationstests haben 143 Fehler eingebaut, die Komponententests haben alle g
 
 Die Rundung auf ganze Cent (AK-KFZ-R01-02) war zunächst zurückgestellt. Ohne Garagenrabatt gibt es im ganzen Tarif keinen Beitrag mit Bruchteilen von Cent, also auch nichts zu testen. Seit REQ-KFZ-004 ist sie dabei.
 
-## 5. Behinderungen
+## 5. Hindernisse
 
 Auf dem Mac waren zwischendurch sechs Systemtests in WebKit rot. Ursache war der ausgeschaltete Bildschirm, dann gehen dort Klicks ins Leere. In der Pipeline trat das nie auf.
 

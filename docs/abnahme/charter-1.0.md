@@ -4,7 +4,7 @@
 
 **Rahmen.** 45 Minuten am Stück, eine Person, keine Skripte. Notiert wird sofort, bewertet erst danach.
 
-**Umgebung.** `npm run build`, dann in zwei Terminals `npm run stub` und `npm start`. Der Antrag läuft auf http://localhost:3210. Testfahrzeuge haben die HSN 9999 und die TSN T10 bis T25, die Zahl ist die Typklasse.
+**Umgebung.** `npm run build`, dann in zwei Terminals `npm run stub` und `npm start`. Der Antrag läuft auf `http://localhost:3210`. Testfahrzeuge haben die HSN 9999 und die TSN T10 bis T25, die Zahl ist die Typklasse.
 
 **Worauf es ankommt**
 
