@@ -6,9 +6,11 @@ export const REPO = 'https://github.com/afmucit/abnahme-zuerst';
 
 type Matrix = ReturnType<typeof baueMatrix<Anforderungsdatei, GelesenerTest>>;
 
+/** Breite Tabellen rollen am Handy für sich, auch mit der Tastatur. */
+const ROLLBEREICH = '<div class="tabelle" role="region" aria-label="Tabelle" tabindex="0">';
+
 const markdown = new MarkdownIt({ html: true });
-// Breite Tabellen rollen am Handy für sich, nicht die ganze Seite.
-markdown.renderer.rules.table_open = () => '<div class="tabelle"><table>';
+markdown.renderer.rules.table_open = () => `${ROLLBEREICH}<table>`;
 markdown.renderer.rules.table_close = () => '</table></div>';
 const { escapeHtml } = markdown.utils;
 
@@ -30,7 +32,7 @@ const marke = (ergebnis: string) =>
   `<span class="marke ${ergebnis.replace(' ', '-')}">${ZEICHEN[ergebnis] ?? '✗'} ${ergebnis}</span>`;
 
 const tabelle = (kopf: string[], zeilen: string[][]) => `
-<div class="tabelle"><table>
+${ROLLBEREICH}<table>
 <thead><tr>${kopf.map((zelle) => `<th>${zelle}</th>`).join('')}</tr></thead>
 <tbody>${zeilen.map((zeile) => `<tr>${zeile.map((zelle) => `<td>${zelle}</td>`).join('')}</tr>`).join('\n')}</tbody>
 </table></div>`;
@@ -179,7 +181,7 @@ ${jeStufe.map((anzahl) => `<td class="zahl">${anzahl || '–'}</td>`).join('')}
 <h1>Rückverfolgung</h1>
 <p>Jedes Akzeptanzkriterium mit der Zahl seiner Tests je Teststufe. Hat ein Muss-Kriterium keinen Test
 oder verweist ein Test auf kein bekanntes Kriterium, bricht die Pipeline ab.</p>
-<div class="tabelle"><table class="matrix">
+${ROLLBEREICH}<table class="matrix">
 <thead><tr><th>Kriterium</th><th>Inhalt</th><th>Komponente</th><th>System</th><th>System&shy;integration</th><th>Abnahme</th><th>Ergebnis</th></tr></thead>
 <tbody>${rumpf.join('\n')}</tbody>
 </table></div>`;

@@ -181,6 +181,12 @@ pre {
   line-height: 1.5;
 }
 
+@media (max-width: 40rem) {
+  pre {
+    white-space: pre-wrap;
+  }
+}
+
 pre b {
   color: var(--akzent);
 }
