@@ -13,9 +13,9 @@ Es gelten die Regeln im KI-Protokoll: @docs/ki-protokoll.md
 ## Befehle
 
 - `npm run pruefen`: Format, Lint, Typen
-- `npm run test:komponente`
+- `npm run test:komponente`, danach `npm run test:mutation`
 - `npm run test:e2e`: Abnahme, System, Systemintegration. Baut die Anwendung und startet den Stub selbst.
-- `npm run doku`: baut `site/` und prüft die Rückverfolgung, braucht vorher beide Testläufe
+- `npm run doku`: baut `site/` und prüft die Rückverfolgung, braucht vorher alle drei Testläufe
 
 ## Technik
 

@@ -91,9 +91,15 @@ diese Seiten bei jedem Lauf neu aus Anforderungen, Szenarien und Testergebnissen
 ${tabelle(['ID', 'Titel', 'Art', 'Status', 'Kriterien'], verzeichnis)}
 <h2>Teststufen</h2>
 ${tabelle(['Stufe', 'Tests', 'bestanden'], stufen)}
-<p>Ob die Komponententests scharf genug sind, prüfen <a href="berichte/mutation.html">Mutationstests</a>:
-Ein Werkzeug baut Fehler in den Tarif ein, macht zum Beispiel aus „unter 25“ ein „bis 25“. Bleiben
-dabei alle Tests grün, fehlt einer.</p>`;
+<h2>Berichte und Unterlagen</h2>
+<ul>
+<li><a href="berichte/playwright/index.html">Playwright-Bericht</a>: jeder Browsertest Schritt für Schritt, mit Aufzeichnung</li>
+<li><a href="berichte/cucumber.html">Cucumber-Bericht</a>: nur die Szenarien des Fachbereichs</li>
+<li><a href="berichte/mutation.html">Mutationstests</a>: Ein Werkzeug baut Fehler ein, macht zum Beispiel
+aus „unter 25“ ein „bis 25“. Bleiben dabei alle Komponententests grün, fehlt einer.</li>
+<li><a href="docs/abnahme/testabschlussbericht.html">Testabschlussbericht</a></li>
+<li><a href="docs/schulung-fachbereich.html">Schulung für den Fachbereich</a>, 60 Minuten</li>
+</ul>`;
 }
 
 export function anforderungsseite(
@@ -205,12 +211,8 @@ export function rahmen(inhalt: string, wurzel: string, fuss: string) {
     Rückverfolgung: 'rueckverfolgung.html',
     Testkonzept: 'docs/testkonzept.html',
     'Gherkin-Leitfaden': 'docs/gherkin-leitfaden.html',
-    Schulung: 'docs/schulung-fachbereich.html',
     Schrittbibliothek: 'schritte.html',
     'KI-Protokoll': 'docs/ki-protokoll.html',
-    Mutationstests: 'berichte/mutation.html',
-    'Playwright-Bericht': 'berichte/playwright/index.html',
-    'Cucumber-Bericht': 'berichte/cucumber.html',
   };
   const navigation = Object.entries(seiten).map(
     ([name, ziel]) => `<a href="${wurzel}${ziel}">${name}</a>`,

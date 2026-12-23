@@ -15,7 +15,7 @@
 
 Welche Fragen muss der Fachbereich beantworten, bevor sich dazu ein Szenario schreiben lässt?
 
-Zum Vergleich liegen im Issue zum Garagenrabatt die Fragen, die der KI-Assistent zur selben Anforderung gestellt hat. Den Vergleich erst nach der eigenen Lösung zeigen und fragen: Was hat er übersehen, und was hätten wir übersehen?
+Zum Vergleich gibt es [die Fragen des KI-Assistenten](https://github.com/afmucit/abnahme-zuerst/issues/6#issuecomment-7997547571) zur selben Anforderung. Den Vergleich erst nach der eigenen Lösung zeigen und fragen: Was hat er übersehen, und was hätten wir übersehen?
 
 ## Was hängen bleiben soll
 
