@@ -1,20 +1,20 @@
 name: Fehler melden
 description: Fehlerbericht mit den Feldern nach ISTQB CTFL 4.0, Abschnitt 5.5.
-title: "[Fehler] "
+title: '[Fehler] '
 labels: [fehler]
 body:
   - type: input
     id: bezug
     attributes:
       label: Bezug (Anforderung, Kriterium, Szenario)
-      placeholder: "REQ-KFZ-001, AK-KFZ-001-03, Szenario „Ungültiges Alter“"
+      placeholder: 'REQ-KFZ-001, AK-KFZ-001-03, Szenario „Ungültiges Alter“'
     validations:
       required: true
   - type: input
     id: kontext
     attributes:
       label: Kontext (Testobjekt, Version, Umgebung, Teststufe)
-      placeholder: "Antragsstrecke, Commit abc1234, Chromium in der Pipeline, Abnahmetest"
+      placeholder: 'Antragsstrecke, Commit abc1234, Chromium in der Pipeline, Abnahmetest'
     validations:
       required: true
   - type: textarea

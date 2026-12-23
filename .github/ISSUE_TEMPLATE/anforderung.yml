@@ -1,7 +1,7 @@
 name: Neue Anforderung (Fachbereich)
 description: Eine fachliche Anforderung erfassen – als User Story mit Regeln und Beispielen.
-title: "[Anforderung] "
-labels: [anforderung, entwurf]
+title: '[Anforderung] '
+labels: [anforderung]
 body:
   - type: markdown
     attributes:
@@ -21,22 +21,22 @@ body:
   - type: input
     id: rolle
     attributes:
-      label: "Als … (Rolle)"
-      placeholder: "Interessent für eine Kfz-Versicherung"
+      label: 'Als … (Rolle)'
+      placeholder: 'Interessent für eine Kfz-Versicherung'
     validations:
       required: true
   - type: input
     id: ziel
     attributes:
-      label: "möchte ich … (Ziel)"
-      placeholder: "meinen Jahresbeitrag berechnen"
+      label: 'möchte ich … (Ziel)'
+      placeholder: 'meinen Jahresbeitrag berechnen'
     validations:
       required: true
   - type: input
     id: nutzen
     attributes:
-      label: "damit … (Nutzen)"
-      placeholder: "ich Angebote vergleichen kann"
+      label: 'damit … (Nutzen)'
+      placeholder: 'ich Angebote vergleichen kann'
   - type: textarea
     id: regeln
     attributes:
@@ -64,4 +64,4 @@ body:
     attributes:
       label: KI-Unterstützung
       options:
-        - label: "KI-Vorschlag für Klärung, Testfälle und Umsetzung gewünscht (wird immer von Menschen geprüft)"
+        - label: 'KI-Vorschlag für Klärung, Testfälle und Umsetzung gewünscht (wird immer von Menschen geprüft)'

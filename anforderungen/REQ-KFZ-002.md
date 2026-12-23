@@ -3,21 +3,25 @@ id: REQ-KFZ-002
 titel: Antrag absenden
 art: funktional
 prioritaet: muss
-status: entwurf
-version: 0.1
-quelle: Fachbereich Kfz-Produkt (fiktiv), Issue folgt
+status: freigegeben
+version: 1.0
+quelle: Fachbereich Kfz (simuliert)
+issue: 2
 ---
 
 ## User Story
 
 Als Interessent möchte ich meinen Antrag online absenden, damit mein Versicherungsschutz ohne Papier beginnen kann.
 
-## Akzeptanzkriterien (regelorientiert)
+## Akzeptanzkriterien
 
-- **AK-KFZ-002-01:** Sind alle Pflichtangaben vollständig, wird der Antrag angenommen und eine Antragsnummer im Format `KFZ-2026-000001` angezeigt.
-- **AK-KFZ-002-02:** Fehlt eine Pflichtangabe, steht der Hinweis direkt am Feld, und der Antrag wird nicht abgesendet.
-- **AK-KFZ-002-03:** Bei mehr als 30.000 km Fahrleistung im Jahr ist kein Online-Abschluss möglich. Es erscheint der Hinweis „Bitte lassen Sie sich beraten“.
+- **AK-KFZ-002-01:** Sind alle Pflichtangaben vollständig, wird der Antrag gespeichert und eine Antragsnummer angezeigt, zum Beispiel `KFZ-2026-000001`.
+- **AK-KFZ-002-02:** Fehlt eine Pflichtangabe, steht der Hinweis „Bitte ausfüllen“ direkt am Feld und der Antrag wird nicht abgesendet.
+- **AK-KFZ-002-03:** Bei mehr als 30.000 km Fahrleistung im Jahr gibt es online weder Beitrag noch Abschluss. Es erscheint der Hinweis „Bitte lassen Sie sich beraten“.
 
-## Offene Fragen
+## In der Prüfung geklärt
 
-- *(werden in der Prüfung ergänzt)*
+| Frage | Antwort |
+|---|---|
+| Was sind die Pflichtangaben? | HSN, TSN, Alter, Schadenfreiheitsklasse und Fahrleistung. |
+| Beginnt die laufende Nummer jedes Jahr neu? | Nein, sie läuft durch. Nur die Jahreszahl wechselt. |

@@ -2,8 +2,6 @@
 
 **Akzeptanzkriterien des Fachbereichs werden vor dem Code zu ausführbaren Abnahmetests – nachweisbar bei jedem Commit.**
 
-> Stand: Tag 1 von 7. Die Pipeline, die lebende Dokumentation und das GIF folgen in den nächsten Tagen.
-
 ## Was das Projekt zeigt
 
 1. **Testprozess nach ISTQB:** Teststufen, Testbasis, Rückverfolgbarkeit von der Anforderung bis zum Testergebnis.
