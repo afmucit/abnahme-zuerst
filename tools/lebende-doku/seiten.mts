@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it';
-import type { Anforderungsdatei, GelesenerTest } from './einlesen.mts';
+import type { Anforderungsdatei, GelesenerTest, leseMutanten } from './einlesen.mts';
 import { STUFEN, type baueMatrix } from './matrix.mts';
 
 export const REPO = 'https://github.com/afmucit/abnahme-zuerst';
@@ -40,13 +40,18 @@ const satz = (text: string) =>
 export const ausMarkdown = (text: string) =>
   markdown.render(text).replaceAll(/href="([^":]+)\.md(#[^"]*)?"/g, 'href="$1.html$2"');
 
-export function kennzahlen({ zeilen, luecken }: Matrix, tests: GelesenerTest[]) {
+export function kennzahlen(
+  { zeilen, luecken }: Matrix,
+  tests: GelesenerTest[],
+  mutanten: ReturnType<typeof leseMutanten>,
+) {
   const anzahl = (ergebnis: string) => tests.filter((test) => test.ergebnis === ergebnis).length;
   return {
     'Kriterien mit bestandenem Test': `${zeilen.filter((zeile) => zeile.ergebnis === 'bestanden').length} von ${zeilen.length}`,
-    'Tests bestanden': `${anzahl('bestanden')} von ${tests.length}`,
-    'erwartet rot': String(anzahl('erwartet rot')),
     'Kriterien ohne Test': String(luecken.length),
+    'Tests bestanden': `${anzahl('bestanden')} von ${tests.length}`,
+    'Tests erwartet rot': String(anzahl('erwartet rot')),
+    'Mutanten gefunden': `${mutanten.gefunden} von ${mutanten.gesamt}`,
   };
 }
 
@@ -54,8 +59,9 @@ export function startseite(
   anforderungen: Anforderungsdatei[],
   matrix: Matrix,
   tests: GelesenerTest[],
+  zahlen: ReturnType<typeof kennzahlen>,
 ) {
-  const kacheln = Object.entries(kennzahlen(matrix, tests)).map(
+  const kacheln = Object.entries(zahlen).map(
     ([name, wert]) => `<div><strong>${wert}</strong>${name}</div>`,
   );
   const verzeichnis = anforderungen.map((anforderung) => {
@@ -84,7 +90,10 @@ diese Seiten bei jedem Lauf neu aus Anforderungen, Szenarien und Testergebnissen
 <h2>Anforderungen</h2>
 ${tabelle(['ID', 'Titel', 'Art', 'Status', 'Kriterien'], verzeichnis)}
 <h2>Teststufen</h2>
-${tabelle(['Stufe', 'Tests', 'bestanden'], stufen)}`;
+${tabelle(['Stufe', 'Tests', 'bestanden'], stufen)}
+<p>Ob die Komponententests scharf genug sind, prüfen <a href="berichte/mutation.html">Mutationstests</a>:
+Ein Werkzeug baut Fehler in den Tarif ein, macht zum Beispiel aus „unter 25“ ein „bis 25“. Bleiben
+dabei alle Tests grün, fehlt einer.</p>`;
 }
 
 export function anforderungsseite(
@@ -199,6 +208,7 @@ export function rahmen(inhalt: string, wurzel: string, fuss: string) {
     Schulung: 'docs/schulung-fachbereich.html',
     Schrittbibliothek: 'schritte.html',
     'KI-Protokoll': 'docs/ki-protokoll.html',
+    Mutationstests: 'berichte/mutation.html',
     'Playwright-Bericht': 'berichte/playwright/index.html',
     'Cucumber-Bericht': 'berichte/cucumber.html',
   };

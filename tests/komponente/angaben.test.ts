@@ -46,7 +46,7 @@ test.each(['18', '99'])('AK-KFZ-001-04: Alter %s ist gültig', (alter) => {
   expect(hinweise({ alter })).toEqual({});
 });
 
-test.each(['17', '100', '24,5', 'abc'])('AK-KFZ-001-04: Alter %s ist ungültig', (alter) => {
+test.each(['17', '100', '24,5', 'abc', '2e1'])('AK-KFZ-001-04: Alter %s ist ungültig', (alter) => {
   expect(hinweise({ alter })).toEqual({ alter: 'Bitte ein Alter zwischen 18 und 99 angeben' });
 });
 
@@ -63,9 +63,8 @@ describe('AK-KFZ-002-02: Pflichtangaben', () => {
   });
 
   test('alles fehlt', () => {
-    const ergebnis = pruefeAngaben({});
-    expect(ergebnis).toMatchObject({ ok: false });
-    expect(Object.keys(ergebnis.ok ? {} : ergebnis.hinweise)).toEqual(Object.keys(vollstaendig));
+    const alle = Object.keys(vollstaendig).map((feld) => [feld, 'Bitte ausfüllen']);
+    expect(pruefeAngaben({})).toEqual({ ok: false, hinweise: Object.fromEntries(alle) });
   });
 });
 
@@ -76,15 +75,12 @@ describe('AK-KFZ-003-01: Schlüsselnummern', () => {
     });
   });
 
-  test.each<Record<string, string>>([
-    { hsn: '999' },
-    { hsn: '99999' },
-    { hsn: '99X9' },
-    { tsn: 'T1' },
-    { tsn: 'T155' },
-    { tsn: 'T/5' },
-  ])('%o wird abgelehnt', (aenderung) => {
-    expect(Object.keys(hinweise(aenderung))).toEqual(Object.keys(aenderung));
+  test.each(['999', '99999', '99X9'])('HSN %s wird abgelehnt', (hsn) => {
+    expect(hinweise({ hsn })).toEqual({ hsn: 'Bitte 4 Ziffern angeben' });
+  });
+
+  test.each(['T1', 'T155', 'T/5'])('TSN %s wird abgelehnt', (tsn) => {
+    expect(hinweise({ tsn })).toEqual({ tsn: 'Bitte 3 Buchstaben oder Ziffern angeben' });
   });
 });
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": ["src/domain/*.ts", "tools/lebende-doku/matrix.mts"],
+  "reporters": ["clear-text", "html", "json"],
+  "clearTextReporter": { "reportTests": false },
+  "htmlReporter": { "fileName": "berichte/mutation.html" },
+  "jsonReporter": { "fileName": "berichte/mutation.json" },
+  "tempDirName": "test-results/mutation",
+  "thresholds": { "high": 100, "low": 90, "break": 90 }
+}

@@ -98,3 +98,12 @@ export function leseVitest(datei: string): GelesenerTest[] {
     }))
     .filter(({ kriterien }: GelesenerTest) => kriterien.length > 0);
 }
+
+/** Mutanten sind absichtlich eingebaute Fehler. Gefunden heißt: Ein Komponententest wurde rot. */
+export function leseMutanten(datei: string) {
+  const dateien: { mutants: { status: string }[] }[] = Object.values(leseJson(datei).files);
+  const status = dateien.flatMap(({ mutants }) => mutants.map((mutant) => mutant.status));
+  const anzahl = (...gesucht: string[]) => status.filter((einer) => gesucht.includes(einer)).length;
+  const gefunden = anzahl('Killed', 'Timeout');
+  return { gefunden, gesamt: gefunden + anzahl('Survived', 'NoCoverage') };
+}

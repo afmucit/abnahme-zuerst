@@ -11,10 +11,11 @@
     "dev": "next dev --port 3210",
     "build": "next build",
     "start": "next start --port 3210",
-    "pruefen": "prettier --check . && eslint . && next typegen && tsc --noEmit",
-    "test:e2e": "bddgen && playwright test",
-    "test:komponente": "vitest run",
     "stub": "node stubs/typklassen-dienst.mjs",
+    "pruefen": "prettier --check . && eslint . && next typegen && tsc --noEmit",
+    "test:komponente": "vitest run",
+    "test:mutation": "stryker run",
+    "test:e2e": "bddgen && playwright test",
     "doku": "node tools/lebende-doku/index.mts"
   },
   "dependencies": {
@@ -26,6 +27,8 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
     "@types/markdown-it": "14.2.0",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
@@ -39,5 +42,10 @@
     "vitest": "5.1.2"
   },
   "repository": "github:afmucit/abnahme-zuerst",
-  "homepage": "https://afmucit.github.io/abnahme-zuerst/"
+  "homepage": "https://afmucit.github.io/abnahme-zuerst/",
+  "overrides": {
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.8"
+    }
+  }
 }

@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { leseAnforderungen, lesePlaywright, leseVitest } from './einlesen.mts';
+import { leseAnforderungen, leseMutanten, lesePlaywright, leseVitest } from './einlesen.mts';
 import { baueMatrix } from './matrix.mts';
 import * as seiten from './seiten.mts';
 
@@ -24,6 +24,7 @@ const tests = [
   ...lesePlaywright('berichte/playwright.json'),
 ];
 const matrix = baueMatrix(anforderungen, tests);
+const zahlen = seiten.kennzahlen(matrix, tests, leseMutanten('berichte/mutation.json'));
 const szenarien = globSync('features/*.feature').sort().map(lies);
 
 const commit = ausgabe('git', 'rev-parse', '--short', 'HEAD').trim();
@@ -46,7 +47,7 @@ function schreibe(datei: string, inhalt: string) {
 }
 
 rmSync('site', { recursive: true, force: true });
-schreibe('index.html', seiten.startseite(anforderungen, matrix, tests));
+schreibe('index.html', seiten.startseite(anforderungen, matrix, tests, zahlen));
 schreibe('rueckverfolgung.html', seiten.matrixseite(matrix));
 schreibe('schritte.html', seiten.schritteseite(ausgabe('npx', 'bddgen', 'export')));
 for (const anforderung of anforderungen) {
@@ -62,11 +63,11 @@ for (const datei of globSync('docs/**/*.md')) {
 cpSync(join(import.meta.dirname, 'stil.css'), 'site/stil.css');
 cpSync('berichte/playwright', 'site/berichte/playwright', { recursive: true });
 cpSync('berichte/cucumber.html', 'site/berichte/cucumber.html');
+cpSync('berichte/mutation.html', 'site/berichte/mutation.html');
 
-const zahlen = Object.entries(seiten.kennzahlen(matrix, tests));
-console.table(Object.fromEntries(zahlen));
+console.table(zahlen);
 if (process.env.GITHUB_STEP_SUMMARY) {
-  const zeilen = zahlen.map(([name, wert]) => `| ${name} | ${wert} |`);
+  const zeilen = Object.entries(zahlen).map(([name, wert]) => `| ${name} | ${wert} |`);
   appendFileSync(
     process.env.GITHUB_STEP_SUMMARY,
     ['### Testfortschritt', '', '| Kennzahl | Wert |', '|---|---|', ...zeilen, ''].join('\n'),

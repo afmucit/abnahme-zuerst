@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# Läufe auf dem Hauptzweig warten aufeinander, damit die neueste Dokumentation zuletzt online geht.
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -22,6 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run pruefen
       - run: npm run test:komponente
+      - run: npm run test:mutation
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
         id: browsertests

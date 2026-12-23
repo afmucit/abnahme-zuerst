@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const pflichtfeld = (muster: RegExp, hinweis: string) =>
-  z.string('Bitte ausfüllen').trim().min(1, 'Bitte ausfüllen').regex(muster, hinweis);
+  z.string('Bitte ausfüllen').trim().min(1).regex(muster, hinweis);
 
 const ganzzahl = (von: number, bis: number, hinweis: string) =>
   pflichtfeld(/^\d+$/, hinweis)
