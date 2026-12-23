@@ -14,7 +14,8 @@
     "pruefen": "prettier --check . && eslint . && next typegen && tsc --noEmit",
     "test:e2e": "bddgen && playwright test",
     "test:komponente": "vitest run",
-    "stub": "node stubs/typklassen-dienst.mjs"
+    "stub": "node stubs/typklassen-dienst.mjs",
+    "doku": "node tools/lebende-doku/index.mts"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -25,14 +26,18 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
+    "@types/markdown-it": "14.2.0",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
+    "markdown-it": "15.2.1",
     "playwright-bdd": "10.0.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
-  }
+  },
+  "repository": "github:afmucit/abnahme-zuerst",
+  "homepage": "https://afmucit.github.io/abnahme-zuerst/"
 }

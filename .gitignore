@@ -8,3 +8,4 @@ berichte/
 .DS_Store
 .env*
 daten/
+site/

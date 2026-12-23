@@ -11,6 +11,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      seiten: ${{ steps.seiten.outcome }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -20,11 +22,29 @@ jobs:
       - run: npm ci
       - run: npm run pruefen
       - run: npm run test:komponente
-      - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        id: browsertests
+
+      # Läuft auch nach roten Tests, denn die Dokumentation soll den tatsächlichen Stand zeigen.
+      - run: npm run doku
+        if: ${{ !cancelled() && steps.browsertests.outcome != 'skipped' }}
+      - uses: actions/upload-pages-artifact@v5
+        id: seiten
+        if: ${{ !cancelled() && steps.browsertests.outcome != 'skipped' }}
         with:
-          name: berichte
-          path: berichte
+          path: site
+
+  veroeffentlichen:
+    needs: test
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.test.outputs.seiten == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: pages
