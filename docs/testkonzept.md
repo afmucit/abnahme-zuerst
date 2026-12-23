@@ -75,9 +75,11 @@ Ein Grenzwert wird auf der untersten Stufe geprüft, auf der er auffallen kann. 
 
 Automatisierte Abnahmetests ersetzen keine Abnahme durch Menschen (ISTQB 5.1.7). Vor einem Release gibt es deshalb eine explorative Sitzung nach [Charter](abnahme/charter-1.0.md).
 
-### 6.2 Testarten
+### 6.2 Statischer Test und Testarten
 
-Funktionale Tests und Barrierefreiheit, also der automatisch prüfbare Teil von WCAG 2.1 AA und die Bedienung mit der Tastatur. Bei jeder Änderung laufen alle Tests als Regressionstest. Zu jedem behobenen Fehler gehört ein Bestätigungstest, der vor der Korrektur rot war, zum Beispiel bei [Issue 8](https://github.com/afmucit/abnahme-zuerst/issues/8).
+Einiges findet man, ohne etwas auszuführen (ISTQB 3.1). Anforderungen werden vor der Umsetzung auf Lücken und Widersprüche geprüft, Änderungen am Code im Pull Request gelesen, Format und Typen prüft die Pipeline. [Issue 12](https://github.com/afmucit/abnahme-zuerst/issues/12) fiel beim Lesen auf, nicht in einem Testlauf.
+
+Ausgeführt werden funktionale Tests und Tests der Barrierefreiheit: der automatisch prüfbare Teil von WCAG 2.1 AA und die Bedienung mit der Tastatur. Bei jeder Änderung laufen alle Tests als Regressionstest. Zu jedem behobenen Fehler gehört ein Bestätigungstest, der vor der Korrektur rot war, zum Beispiel bei [Issue 8](https://github.com/afmucit/abnahme-zuerst/issues/8).
 
 ### 6.3 Testverfahren
 
