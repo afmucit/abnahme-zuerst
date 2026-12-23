@@ -7,3 +7,4 @@ test-results/
 berichte/
 .DS_Store
 .env*
+daten/

@@ -3,7 +3,7 @@ id: REQ-KFZ-002
 titel: Antrag absenden
 art: funktional
 prioritaet: muss
-status: freigegeben
+status: in-test
 version: 1.0
 quelle: Fachbereich Kfz (simuliert)
 issue: 2

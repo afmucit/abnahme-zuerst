@@ -1,5 +1,5 @@
 # language: de
-@REQ-KFZ-001 @fail
+@REQ-KFZ-001
 Funktionalität: Jahresbeitrag berechnen
   Als Interessent für eine Kfz-Versicherung
   möchte ich meinen Jahresbeitrag aus wenigen Angaben berechnen,

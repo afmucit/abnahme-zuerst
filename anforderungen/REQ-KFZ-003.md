@@ -3,7 +3,7 @@ id: REQ-KFZ-003
 titel: Typklasse über den Typklassen-Dienst ermitteln
 art: funktional
 prioritaet: muss
-status: freigegeben
+status: in-test
 version: 1.0
 quelle: Fachbereich Kfz (simuliert)
 issue: 3

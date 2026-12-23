@@ -1,0 +1,140 @@
+:root {
+  --text: #1c2530;
+  --gedaempft: #566270;
+  --linie: #8a96a3;
+  --akzent: #0c4a6e;
+  --hinweis: #a3201d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eef1f4;
+  color: var(--text);
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+
+header {
+  padding: 1rem 1.5rem;
+  background: var(--akzent);
+  color: #fff;
+  font-weight: 600;
+}
+
+main,
+footer {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+footer {
+  padding-block: 1.5rem;
+  color: var(--gedaempft);
+  font-size: 0.875rem;
+}
+
+h1 {
+  margin: 2rem 0 1rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  outline: none;
+}
+
+p {
+  margin: 0;
+}
+
+.karte {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.feld {
+  display: grid;
+  gap: 0.25rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--hinweis);
+  box-shadow: inset 4px 0 var(--hinweis);
+}
+
+:is(input, button):focus-visible {
+  outline: 3px solid #f0a202;
+  outline-offset: 2px;
+}
+
+.hilfe {
+  color: var(--gedaempft);
+  font-size: 0.875rem;
+}
+
+.hinweis {
+  color: var(--hinweis);
+  font-weight: 600;
+}
+
+.ergebnis {
+  padding: 1rem;
+  border-left: 4px solid var(--akzent);
+  background: #eef4f8;
+}
+
+.ergebnis output {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--akzent);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--akzent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.haupt {
+  background: var(--akzent);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

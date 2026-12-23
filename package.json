@@ -13,7 +13,8 @@
     "start": "next start --port 3210",
     "pruefen": "prettier --check . && eslint . && next typegen && tsc --noEmit",
     "test:e2e": "bddgen && playwright test",
-    "test:komponente": "vitest run"
+    "test:komponente": "vitest run",
+    "stub": "node stubs/typklassen-dienst.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -26,6 +27,7 @@
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "playwright-bdd": "10.0.0",

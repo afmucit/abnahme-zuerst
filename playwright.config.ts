@@ -22,6 +22,19 @@ export default defineConfig({
       }),
       use: devices['Desktop Chrome'],
     },
+    {
+      name: 'systemintegration',
+      testDir: 'tests/systemintegration',
+      use: devices['Desktop Chrome'],
+    },
   ],
-  webServer: { command: 'npm start', url: adresse, reuseExistingServer: !process.env.CI },
+  webServer: [
+    { command: 'npm run stub', port: 4010, reuseExistingServer: !process.env.CI },
+    {
+      command: 'npm start',
+      url: adresse,
+      reuseExistingServer: !process.env.CI,
+      env: { ANTRAEGE_DATEI: 'test-results/antraege.jsonl' },
+    },
+  ],
 });

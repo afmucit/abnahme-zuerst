@@ -1,5 +1,5 @@
 # language: de
-@REQ-KFZ-002 @fail
+@REQ-KFZ-002
 Funktionalität: Antrag absenden
   Als Interessent
   möchte ich meinen Antrag online absenden,
