@@ -134,7 +134,7 @@ button.haupt {
   color: #fff;
 }
 
-button:disabled {
+button[aria-disabled='true'] {
   opacity: 0.6;
   cursor: progress;
 }

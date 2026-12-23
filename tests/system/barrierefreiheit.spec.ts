@@ -46,3 +46,14 @@ test('AK-KFZ-Q01-02: Antrag nur mit der Tastatur', async ({ page, browserName })
   await page.keyboard.press('Enter');
   await expect(antrag.antragsnummer).toBeVisible();
 });
+
+test('AK-KFZ-Q01-02: Nach dem Berechnen bleibt der Fokus auf dem Knopf', async ({ page }) => {
+  const antrag = new Antragsstrecke(page);
+  await antrag.oeffne();
+  await antrag.gibEin(standardangaben);
+
+  const knopf = page.getByRole('button', { name: 'Beitrag berechnen' });
+  await knopf.press('Enter');
+  await expect(antrag.jahresbeitrag).toBeVisible();
+  await expect(knopf).toBeFocused();
+});

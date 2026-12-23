@@ -14,6 +14,7 @@ In diesem Projekt arbeitet Claude Code mit. Hier steht, was die KI beigetragen h
 | 23.12.2026 | [Issue 6](https://github.com/afmucit/abnahme-zuerst/issues/6), Klärung | Drei Fragen zum Garagenrabatt, darunter: 500,00 € oder 494,00 €? | übernommen | Fachbereich (simuliert): multiplizieren, kein Carport, keine Pflichtangabe |
 | 23.12.2026 | [Issue 6](https://github.com/afmucit/abnahme-zuerst/issues/6), Testfälle | Entscheidungstabelle aus Alterszuschlag und Garage | geändert | Fachbereich (simuliert): „keine Garage“ statt „auf der Straße“, das Rundungsbeispiel kommt als Szenario dazu |
 | 23.12.2026 | [Issue 6](https://github.com/afmucit/abnahme-zuerst/issues/6), Umsetzung | Betroffene Stellen, Rundungsrisiko, Auswirkung auf bestehende Kriterien | offen | |
+| 23.12.2026 | [Issue 8](https://github.com/afmucit/abnahme-zuerst/issues/8), Fehler | Fokusverlust beim explorativen Test gefunden, Bestätigungstest und Korrektur | offen | |
 
 Zur Einordnung von Issue 6: Der Fachbereich ist simuliert, seine Antworten hat ebenfalls Claude Code formuliert, nach einem vorher festgelegten Ablauf. Anforderung und Vorschlag stammen aus derselben Sitzung. Der Durchlauf zeigt also das Vorgehen, er beweist nicht, wie gut die KI bei einer fremden Anforderung wäre.
 

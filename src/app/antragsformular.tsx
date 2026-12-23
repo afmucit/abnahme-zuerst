@@ -39,6 +39,7 @@ export function Antragsformular() {
 
   async function abschicken(ereignis: FormEvent<HTMLFormElement>) {
     ereignis.preventDefault();
+    if (laeuft) return;
     const formular = ereignis.currentTarget;
     const knopf = (ereignis.nativeEvent as SubmitEvent).submitter as HTMLButtonElement;
 
@@ -110,11 +111,12 @@ export function Antragsformular() {
         )}
       </div>
 
+      {/* aria-disabled statt disabled: Ein gesperrter Knopf verliert den Fokus. */}
       <div className="knoepfe">
-        <button value="/api/beitrag" disabled={laeuft}>
+        <button value="/api/beitrag" aria-disabled={laeuft}>
           Beitrag berechnen
         </button>
-        <button value="/api/antraege" disabled={laeuft} className="haupt">
+        <button value="/api/antraege" aria-disabled={laeuft} className="haupt">
           Antrag absenden
         </button>
       </div>
