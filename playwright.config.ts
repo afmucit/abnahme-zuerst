@@ -1,0 +1,27 @@
+import { defineConfig, devices } from '@playwright/test';
+import { cucumberReporter, defineBddProject } from 'playwright-bdd';
+
+const adresse = 'http://localhost:3210';
+
+export default defineConfig({
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'berichte/playwright', open: 'never' }],
+    ['json', { outputFile: 'berichte/playwright.json' }],
+    cucumberReporter('html', { outputFile: 'berichte/cucumber.html' }),
+  ],
+  use: { baseURL: adresse, locale: 'de-DE', actionTimeout: 5_000, trace: 'on' },
+  projects: [
+    {
+      ...defineBddProject({
+        name: 'abnahme',
+        features: 'features/*.feature',
+        steps: 'tests/abnahme/*.ts',
+      }),
+      use: devices['Desktop Chrome'],
+    },
+  ],
+  webServer: { command: 'npm start', url: adresse, reuseExistingServer: !process.env.CI },
+});

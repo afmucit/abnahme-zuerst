@@ -1,0 +1,6 @@
+*.md
+.next
+.features-gen
+berichte
+test-results
+package-lock.json
